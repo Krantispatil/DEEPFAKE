@@ -1,0 +1,250 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="container py-4">
+
+<div class="row justify-content-center">
+
+<div class="col-lg-8">
+
+<div class="card shadow-lg border-0 rounded-4">
+
+<div class="card-body p-5">
+
+<div class="text-center mb-4">
+
+<i class="bi bi-shield-check display-3 text-primary"></i>
+
+<h2 class="fw-bold mt-3">
+Deepfake Detection
+</h2>
+
+<p class="text-muted">
+Upload an image or video to detect whether it is real or fake.
+</p>
+
+</div>
+
+<form method="post"
+      enctype="multipart/form-data"
+      action="{% url 'detect' %}">
+
+{% csrf_token %}
+
+<label for="fi" class="upload-box">
+
+<div>
+
+<i class="bi bi-cloud-arrow-up display-3 text-primary"></i>
+
+<h4 class="mt-3">
+Drag & Drop
+</h4>
+
+<p class="text-muted mb-0">
+Click here to browse files
+</p>
+
+<small class="text-secondary">
+Supported: JPG, PNG, JPEG, WEBP, MP4
+</small>
+
+</div>
+
+</label>
+
+<input
+type="file"
+name="uploaded_file"
+id="fi"
+accept="image/*,video/*"
+hidden>
+
+<div id="previewArea" class="mt-4 d-none">
+
+<div class="card">
+
+<div class="card-body">
+
+<img id="previewImage"
+class="img-fluid rounded d-none">
+
+<video
+id="previewVideo"
+controls
+class="w-100 rounded d-none">
+</video>
+
+<div class="d-flex justify-content-between align-items-center mt-3">
+
+<div>
+
+<b>Selected File</b>
+
+<div id="fileName" class="text-muted"></div>
+
+</div>
+
+<button
+type="button"
+class="btn btn-outline-danger"
+id="removeBtn">
+
+<i class="bi bi-trash"></i>
+
+Remove
+
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<button
+type="submit"
+id="analyzeBtn"
+class="btn btn-primary btn-lg w-100 mt-4 d-none">
+
+<i class="bi bi-cpu"></i>
+
+Analyze Deepfake
+
+</button>
+
+</form>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<style>
+
+.upload-box{
+
+border:3px dashed #0d6efd;
+
+border-radius:20px;
+
+padding:70px 20px;
+
+text-align:center;
+
+cursor:pointer;
+
+transition:.35s;
+
+background:#f8fbff;
+
+display:block;
+
+}
+
+.upload-box:hover{
+
+background:#eef6ff;
+
+transform:translateY(-3px);
+
+box-shadow:0 10px 30px rgba(13,110,253,.15);
+
+}
+
+#previewImage{
+
+max-height:450px;
+
+margin:auto;
+
+display:block;
+
+}
+
+#previewVideo{
+
+max-height:450px;
+
+}
+
+</style>
+
+<script>
+
+const input=document.getElementById("fi");
+
+const preview=document.getElementById("previewArea");
+
+const img=document.getElementById("previewImage");
+
+const vid=document.getElementById("previewVideo");
+
+const fileName=document.getElementById("fileName");
+
+const analyze=document.getElementById("analyzeBtn");
+
+const remove=document.getElementById("removeBtn");
+
+input.addEventListener("change",function(){
+
+if(!this.files.length) return;
+
+const file=this.files[0];
+
+const url=URL.createObjectURL(file);
+
+preview.classList.remove("d-none");
+
+analyze.classList.remove("d-none");
+
+fileName.innerHTML=file.name;
+
+img.classList.add("d-none");
+
+vid.classList.add("d-none");
+
+if(file.type.startsWith("image")){
+
+img.src=url;
+
+img.classList.remove("d-none");
+
+}
+
+else if(file.type.startsWith("video")){
+
+vid.src=url;
+
+vid.classList.remove("d-none");
+
+}
+
+});
+
+remove.addEventListener("click",function(){
+
+input.value="";
+
+preview.classList.add("d-none");
+
+analyze.classList.add("d-none");
+
+img.src="";
+
+vid.src="";
+
+fileName.innerHTML="";
+
+});
+
+</script>
+
+{% endblock %}

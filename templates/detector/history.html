@@ -1,0 +1,315 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<style>
+
+.history-card{
+    background:#fff;
+    border:none;
+    border-radius:20px;
+    box-shadow:0 10px 25px rgba(0,0,0,.08);
+}
+
+.table thead{
+    background:#0d6efd;
+    color:white;
+}
+
+.table th{
+    border:none;
+    padding:16px;
+}
+
+.table td{
+    vertical-align:middle;
+    padding:18px 12px;
+}
+
+.preview-box{
+    width:140px;
+    height:90px;
+    border-radius:12px;
+    overflow:hidden;
+    border:1px solid #dee2e6;
+    background:#f8f9fa;
+}
+
+.preview-box img,
+.preview-box video{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+}
+
+.badge-real{
+    background:#198754;
+    color:white;
+    font-size:14px;
+    padding:8px 15px;
+    border-radius:30px;
+}
+
+.badge-fake{
+    background:#dc3545;
+    color:white;
+    font-size:14px;
+    padding:8px 15px;
+    border-radius:30px;
+}
+
+.table tbody tr{
+    transition:.25s;
+}
+
+.table tbody tr:hover{
+    background:#f4f8ff;
+}
+
+.progress{
+    height:10px;
+    border-radius:30px;
+}
+
+.title-icon{
+    font-size:40px;
+    color:#0d6efd;
+}
+
+</style>
+
+<div class="container">
+
+<div class="card history-card">
+
+<div class="card-body">
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+
+<div>
+
+<h2 class="fw-bold">
+
+<i class="bi bi-clock-history title-icon"></i>
+
+Prediction History
+
+</h2>
+
+<p class="text-muted mb-0">
+
+View all previously analyzed images and videos.
+
+</p>
+
+</div>
+
+<a href="{% url 'upload' %}" class="btn btn-primary">
+
+<i class="bi bi-cloud-upload"></i>
+
+New Detection
+
+</a>
+
+</div>
+
+<div class="table-responsive">
+
+<table class="table align-middle">
+
+<thead>
+
+<tr>
+
+<th>Preview</th>
+
+<th>Media Type</th>
+
+<th>Prediction</th>
+
+<th width="180">Confidence</th>
+
+<th>Date</th>
+
+<th>Report</th>
+
+</tr>
+
+</thead>
+
+<tbody>
+
+{% for record in records %}
+
+<tr>
+
+<td>
+
+<div class="preview-box">
+
+{% if record.file_type == "image" %}
+
+<img src="/media/uploads/{{ record.filename }}">
+
+{% else %}
+
+<video controls muted>
+
+<source src="/media/uploads/{{ record.filename }}" type="video/mp4">
+
+</video>
+
+{% endif %}
+
+</div>
+
+</td>
+
+<td>
+
+{% if record.file_type == "image" %}
+
+<span class="badge bg-primary">
+
+<i class="bi bi-image"></i>
+
+Image
+
+</span>
+
+{% else %}
+
+<span class="badge bg-secondary">
+
+<i class="bi bi-camera-video"></i>
+
+Video
+
+</span>
+
+{% endif %}
+
+</td>
+
+<td>
+
+{% if "fake" in record.prediction_result|lower %}
+
+<span class="badge-fake">
+
+<i class="bi bi-x-circle-fill"></i>
+
+{{ record.prediction_result }}
+
+</span>
+
+{% else %}
+
+<span class="badge-real">
+
+<i class="bi bi-check-circle-fill"></i>
+
+{{ record.prediction_result }}
+
+</span>
+
+{% endif %}
+
+</td>
+
+<td>
+
+<div class="fw-bold mb-1">
+
+{{ record.confidence_score }}%
+
+</div>
+
+<div class="progress">
+
+<div class="progress-bar bg-success"
+
+style="width:{{ record.confidence_score }}%">
+
+</div>
+
+</div>
+
+</td>
+
+<td>
+
+{{ record.created_at|date:"d M Y" }}
+
+<br>
+
+<small class="text-muted">
+
+{{ record.created_at|time:"h:i A" }}
+
+</small>
+
+</td>
+
+<td>
+
+<a href="{% url 'download_report' record.id %}"
+
+class="btn btn-outline-primary btn-sm">
+
+<i class="bi bi-download"></i>
+
+Download
+
+</a>
+
+</td>
+
+</tr>
+
+{% empty %}
+
+<tr>
+
+<td colspan="6" class="text-center py-5">
+
+<i class="bi bi-folder-x display-3 text-secondary"></i>
+
+<h4 class="mt-3">
+
+No Prediction History
+
+</h4>
+
+<p class="text-muted">
+
+Upload an image or video to start detecting deepfakes.
+
+</p>
+
+<a href="{% url 'upload' %}" class="btn btn-primary">
+
+Start Detection
+
+</a>
+
+</td>
+
+</tr>
+
+{% endfor %}
+
+</tbody>
+
+</table>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+{% endblock %}

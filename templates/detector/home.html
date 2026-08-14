@@ -1,0 +1,234 @@
+
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+
+<style>
+
+.hero{
+    background:linear-gradient(135deg,#0d6efd,#5b8cff);
+    border-radius:30px;
+    padding:70px 50px;
+    color:white;
+    overflow:hidden;
+    position:relative;
+}
+
+.hero::before{
+    content:"";
+    position:absolute;
+    width:300px;
+    height:300px;
+    background:rgba(255,255,255,.08);
+    border-radius:50%;
+    top:-120px;
+    right:-80px;
+}
+
+.hero::after{
+    content:"";
+    position:absolute;
+    width:220px;
+    height:220px;
+    background:rgba(255,255,255,.08);
+    border-radius:50%;
+    bottom:-100px;
+    left:-80px;
+}
+
+.hero h1{
+    font-size:3rem;
+    font-weight:700;
+}
+
+.hero p{
+    font-size:1.15rem;
+    color:#eef3ff;
+}
+
+.hero img{
+    max-width:100%;
+    animation:float 4s ease-in-out infinite;
+}
+
+@keyframes float{
+
+0%{transform:translateY(0);}
+50%{transform:translateY(-12px);}
+100%{transform:translateY(0);}
+
+}
+
+.feature-card{
+    border:none;
+    border-radius:20px;
+    transition:.3s;
+    box-shadow:0 10px 25px rgba(0,0,0,.08);
+    height:100%;
+}
+
+.feature-card:hover{
+    transform:translateY(-8px);
+    box-shadow:0 20px 40px rgba(13,110,253,.15);
+}
+
+.feature-icon{
+    font-size:50px;
+    color:#0d6efd;
+}
+
+.stats{
+    background:white;
+    border-radius:20px;
+    box-shadow:0 10px 25px rgba(0,0,0,.08);
+}
+
+</style>
+
+<div class="container">
+
+<div class="hero">
+
+<div class="row align-items-center">
+
+<div class="col-lg-7">
+
+<h1>
+AI Deepfake Detection
+</h1>
+
+<p class="mt-4">
+Detect manipulated human face images and videos using advanced Artificial Intelligence and Deep Learning.
+Upload your media and receive fast, accurate predictions with confidence scores.
+</p>
+
+<div class="mt-4">
+
+<a href="{% url 'upload' %}" class="btn btn-light btn-lg px-4 me-3">
+<i class="bi bi-cloud-upload"></i>
+Start Detection
+</a>
+
+<a href="{% url 'history' %}" class="btn btn-outline-light btn-lg px-4">
+<i class="bi bi-clock-history"></i>
+View History
+</a>
+
+</div>
+
+</div>
+
+<div class="col-lg-5 text-center">
+
+<img src="{% static 'images/ai-face.png' %}" class="img-fluid">
+
+</div>
+
+</div>
+
+</div>
+
+
+<div class="row mt-5 text-center">
+
+<div class="col-md-4 mb-4">
+
+<div class="card feature-card p-4">
+
+<i class="bi bi-image feature-icon"></i>
+
+<h4 class="mt-3">
+Image Detection
+</h4>
+
+<p class="text-muted">
+Analyze JPEG, PNG and WEBP images to determine whether they are authentic or AI-generated.
+</p>
+
+</div>
+
+</div>
+
+<div class="col-md-4 mb-4">
+
+<div class="card feature-card p-4">
+
+<i class="bi bi-camera-video feature-icon"></i>
+
+<h4 class="mt-3">
+Video Detection
+</h4>
+
+<p class="text-muted">
+Upload videos and detect face manipulations using advanced deep learning models.
+</p>
+
+</div>
+
+</div>
+
+<div class="col-md-4 mb-4">
+
+<div class="card feature-card p-4">
+
+<i class="bi bi-graph-up-arrow feature-icon"></i>
+
+<h4 class="mt-3">
+Confidence Score
+</h4>
+
+<p class="text-muted">
+Receive prediction confidence along with classification results for better decision making.
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+
+<div class="row mt-3">
+
+<div class="col-md-4 mb-4">
+
+<div class="stats p-4 text-center">
+
+<h2 class="text-primary fw-bold">99%</h2>
+
+<h5>Detection Accuracy</h5>
+
+</div>
+
+</div>
+
+<div class="col-md-4 mb-4">
+
+<div class="stats p-4 text-center">
+
+<h2 class="text-success fw-bold">24×7</h2>
+
+<h5>AI Availability</h5>
+
+</div>
+
+</div>
+
+<div class="col-md-4 mb-4">
+
+<div class="stats p-4 text-center">
+
+<h2 class="text-danger fw-bold">&lt;5 sec</h2>
+
+<h5>Average Detection Time</h5>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+{% endblock %}

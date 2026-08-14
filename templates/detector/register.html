@@ -1,0 +1,283 @@
+{% extends 'mainbase.html' %}
+{% load static %}
+
+{% block content %}
+
+<style>
+
+.register-card{
+    max-width:900px;
+    margin:10px auto;
+    border:none;
+    border-radius:25px;
+    overflow:hidden;
+    box-shadow:0 20px 50px rgba(0,0,0,.12);
+}
+
+.register-header{
+    background:linear-gradient(135deg,#0d6efd,#4b8cff);
+    color:#fff;
+    text-align:center;
+    padding:35px;
+}
+
+.register-header i{
+    font-size:60px;
+}
+
+.register-header h2{
+    margin-top:15px;
+    font-weight:700;
+}
+
+.card-body{
+    padding:35px;
+}
+
+.form-control{
+    height:50px;
+    border-radius:12px;
+}
+
+.form-control[type="file"]{
+    height:auto;
+    padding:12px;
+}
+
+.input-group-text{
+    cursor:pointer;
+    border-radius:0 12px 12px 0;
+}
+
+.btn-register{
+    border-radius:30px;
+    padding:12px;
+    font-weight:600;
+}
+
+.preview-image{
+    width:140px;
+    height:140px;
+    border-radius:50%;
+    object-fit:cover;
+    border:4px solid #0d6efd;
+    display:none;
+    margin:auto;
+}
+
+</style>
+
+<div class="container">
+
+<div class="card register-card">
+
+<div class="register-header">
+
+<h2>Create Account</h2>
+
+<p class="mb-0">
+Register to access the AI Deepfake Detection System
+</p>
+
+</div>
+
+<div class="card-body">
+
+{% if msg %}
+<div class="alert alert-warning">
+{{ msg }}
+</div>
+{% endif %}
+
+<form method="post" enctype="multipart/form-data">
+
+{% csrf_token %}
+
+<div class="row">
+
+<div class="col-md-6 mb-3">
+
+<label class="fw-semibold">
+Full Name
+</label>
+
+<input
+type="text"
+name="username"
+class="form-control"
+placeholder="Enter Full Name"
+pattern="[a-zA-Z\s\.]{2,100}"
+maxlength="100"
+required
+autofocus>
+
+</div>
+
+<div class="col-md-6 mb-3">
+
+<label class="fw-semibold">
+Mobile Number
+</label>
+
+<input
+type="tel"
+name="mobilenumber"
+class="form-control"
+placeholder="Enter Mobile Number"
+maxlength="10"
+pattern="[0-9]{10}"
+required>
+
+</div>
+
+<div class="col-md-6 mb-3">
+
+<label class="fw-semibold">
+Email Address
+</label>
+
+<input
+type="email"
+name="emailid"
+class="form-control"
+placeholder="Enter Email Address"
+required>
+
+</div>
+
+<div class="col-md-6 mb-3">
+
+<label class="fw-semibold">
+Password
+</label>
+
+<div class="input-group">
+
+<input
+type="password"
+name="password"
+id="password"
+class="form-control"
+placeholder="Create Password"
+required>
+
+<span class="input-group-text"
+onclick="togglePassword()">
+
+<i class="bi bi-eye" id="eyeIcon"></i>
+
+</span>
+
+</div>
+
+</div>
+
+<div class="col-md-12 mb-3 text-center">
+
+<img id="preview" class="preview-image">
+
+</div>
+
+<div class="col-md-12 mb-4">
+
+<label class="fw-semibold">
+Profile Photo
+</label>
+
+<input
+type="file"
+name="userphoto"
+id="photo"
+class="form-control"
+accept="image/*"
+required>
+
+</div>
+
+<div class="col-md-12">
+
+<div class="d-grid">
+
+<button class="btn btn-primary btn-register">
+
+<i class="bi bi-person-check-fill"></i>
+
+Register
+
+</button>
+
+</div>
+
+</div>
+
+<div class="col-md-12 mt-4 text-center">
+
+Already have an account?
+
+<a href="{% url 'login' %}" class="fw-semibold text-decoration-none">
+
+Login Here
+
+</a>
+
+</div>
+
+</div>
+
+</form>
+
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+function togglePassword(){
+
+let pass=document.getElementById("password");
+
+let eye=document.getElementById("eyeIcon");
+
+if(pass.type==="password"){
+
+pass.type="text";
+eye.className="bi bi-eye-slash";
+
+}else{
+
+pass.type="password";
+eye.className="bi bi-eye";
+
+}
+
+}
+
+document.getElementById("photo").addEventListener("change",function(e){
+
+const file=e.target.files[0];
+
+if(file){
+
+const reader=new FileReader();
+
+reader.onload=function(ev){
+
+const img=document.getElementById("preview");
+
+img.src=ev.target.result;
+
+img.style.display="block";
+
+}
+
+reader.readAsDataURL(file);
+
+}
+
+});
+
+</script>
+
+{% endblock %}

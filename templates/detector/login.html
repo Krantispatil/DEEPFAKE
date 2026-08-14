@@ -1,0 +1,350 @@
+
+{% extends 'mainbase.html' %}
+{%load static %}
+
+{% block content %}
+
+<style>
+
+body{
+    background:linear-gradient(135deg,#eef4ff,#dfefff,#f8fbff);
+    overflow-x:hidden;
+}
+
+.login-wrapper{
+    min-height:85vh;
+    display:flex;
+    align-items:center;
+}
+
+.left-side{
+    text-align:center;
+}
+
+.left-side img{
+    width:100%;
+    max-width:470px;
+    animation:float 5s ease-in-out infinite;
+}
+
+@keyframes float{
+0%{transform:translateY(0);}
+50%{transform:translateY(-15px);}
+100%{transform:translateY(0);}
+}
+
+.left-side h1{
+    font-size:42px;
+    font-weight:700;
+    color:#0d6efd;
+}
+
+.left-side p{
+    color:#666;
+    font-size:18px;
+}
+
+.login-card{
+
+    background:rgba(255,255,255,.92);
+    backdrop-filter:blur(15px);
+
+    border:none;
+    border-radius:25px;
+
+    box-shadow:0 20px 60px rgba(13,110,253,.15);
+
+    overflow:hidden;
+
+}
+
+.login-header{
+
+    background:linear-gradient(135deg,#0d6efd,#4b8cff);
+
+    color:white;
+
+    text-align:center;
+
+    padding:35px;
+
+}
+
+.login-header i{
+
+    font-size:60px;
+
+}
+
+.login-header h3{
+
+    margin-top:15px;
+    font-weight:700;
+
+}
+
+.card-body{
+
+    padding:35px;
+
+}
+
+.form-control{
+
+    height:52px;
+
+    border-radius:12px;
+
+}
+
+.form-control:focus{
+
+    box-shadow:0 0 12px rgba(13,110,253,.3);
+
+}
+
+.input-group-text{
+
+    cursor:pointer;
+
+    border-radius:0 12px 12px 0;
+
+}
+
+.btn-login{
+
+    height:52px;
+
+    border-radius:30px;
+
+    font-size:18px;
+
+    font-weight:600;
+
+}
+
+.footer-text{
+
+    text-align:center;
+
+    margin-top:25px;
+
+    color:#666;
+
+}
+
+.register-link{
+
+    text-decoration:none;
+
+    font-weight:600;
+
+}
+
+.register-link:hover{
+
+    text-decoration:underline;
+
+}
+
+@media(max-width:992px){
+
+.left-side{
+
+display:none;
+
+}
+
+}
+
+</style>
+
+
+<div class="container login-wrapper">
+
+<div class="row align-items-center w-100">
+
+<div class="col-lg-6 left-side">
+
+<img style="border-radius:10px;height: 350px;width: 950px" src="{% static 'images/deep.jpg' %}" class="img-fluid">
+
+<h1 class="mt-4">
+
+AI Deepfake Detection
+
+</h1>
+
+<p>
+
+Detect manipulated images and videos using advanced Artificial Intelligence and Deep Learning.
+
+</p>
+
+</div>
+
+
+<div class="col-lg-5 offset-lg-1">
+
+<div class="card login-card">
+
+<div class="login-header">
+<h3>
+
+Welcome Back
+
+</h3>
+
+<p>
+
+Secure Login
+
+</p>
+
+</div>
+
+<div class="card-body">
+
+{% if msg %}
+
+<div class="alert alert-warning">
+
+{{ msg }}
+
+</div>
+
+{% endif %}
+
+<form method="post">
+
+{% csrf_token %}
+
+<div class="mb-3">
+
+<label class="fw-semibold">
+
+Mobile Number
+
+</label>
+
+<input
+
+type="tel"
+
+name="mobilenumber"
+
+class="form-control"
+
+placeholder="Enter Mobile Number"
+
+maxlength="10"
+
+pattern="[0-9]{10}"
+
+required
+
+autofocus>
+
+</div>
+
+<div class="mb-4">
+
+<label class="fw-semibold">
+
+Password
+
+</label>
+
+<div class="input-group">
+
+<input
+
+type="password"
+
+id="password"
+
+name="password"
+
+class="form-control"
+
+placeholder="Enter Password"
+
+required>
+
+<span class="input-group-text"
+
+onclick="togglePassword()">
+
+<i class="bi bi-eye" id="eyeIcon"></i>
+
+</span>
+
+</div>
+
+</div>
+
+<div class="d-grid">
+
+<button class="btn btn-primary btn-login">
+
+<i class="bi bi-box-arrow-in-right"></i>
+
+Login
+
+</button>
+
+</div>
+
+<div class="footer-text">
+
+<hr>
+
+Don't have an account?
+
+<a href="{% url 'register' %}" class="register-link">
+
+Create Account
+
+</a>
+
+</div>
+
+</form>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+function togglePassword(){
+
+let pass=document.getElementById("password");
+
+let eye=document.getElementById("eyeIcon");
+
+if(pass.type==="password"){
+
+pass.type="text";
+
+eye.className="bi bi-eye-slash";
+
+}
+else{
+
+pass.type="password";
+
+eye.className="bi bi-eye";
+
+}
+
+}
+
+</script>
+
+{% endblock %}

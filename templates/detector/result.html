@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="glass-card p-4">
+    <h2>Detection Result</h2>
+    <p><strong>File:</strong> {{ record.filename }}</p>
+    <p><strong>Type:</strong> {{ record.file_type|title }}</p>
+    <p class="fs-4">
+        <strong>Prediction:</strong>
+        <span class="{% if record.prediction_result == 'DEEPFAKE' %}text-danger{% else %}text-success{% endif %}">
+            {{ record.prediction_result }}
+        </span>
+    </p>
+    <p><strong>Confidence:</strong> {{ record.confidence_score }}%</p>
+    <div class="mt-3">
+        <a href="{% url 'upload' %}" class="btn btn-outline-light">Try Another</a>
+        <a href="{% url 'history' %}" class="btn btn-primary">View History</a>
+    </div>
+</div>
+{% endblock %}
